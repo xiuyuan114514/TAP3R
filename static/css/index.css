@@ -44,6 +44,16 @@ body { font-family: 'Noto Sans', sans-serif; color: var(--ink); background: #fff
 
 /* update-rule tabs */
 .rule-tabs { display: flex; justify-content: center; gap: 0.5rem; margin: 1rem 0 0.8rem; flex-wrap: wrap; }
+/* method rules shown side by side (no tabs): CUT3R | TTT3R on one row, TAP3R full width below; stacked on narrow screens */
+.rule-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.2rem; }
+.rule-grid .rule-panel { display: block; background: #fff; border: 1px solid var(--rule); }
+.rule-grid .rule-wide { grid-column: 1 / -1; }
+.rule-head { display: inline-block; margin: 0 0 0.5rem !important; padding: 0.2rem 1rem; border-radius: 999px; color: #fff; font-family: 'Google Sans', sans-serif; font-weight: 600; font-size: 1rem; }
+.rule-panel[data-k="cut3r"] .rule-head { background: var(--c-cut3r); }
+.rule-panel[data-k="ttt3r"] .rule-head { background: var(--c-ttt3r); }
+.rule-panel[data-k="tap3r"] .rule-head { background: var(--c-tap3r); }
+.rule-panel .eq-note { text-align: center; color: var(--muted); margin-top: -0.3rem; }
+@media (max-width: 768px) { .rule-grid { grid-template-columns: minmax(0, 1fr); } }
 .rule-tab { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 0.35rem 1.1rem; cursor: pointer; font-family: 'Google Sans', sans-serif; font-weight: 600; }
 .rule-tab[data-k="cut3r"].is-active { background: var(--c-cut3r); border-color: var(--c-cut3r); color: #fff; }
 .rule-tab[data-k="ttt3r"].is-active { background: var(--c-ttt3r); border-color: var(--c-ttt3r); color: #fff; }

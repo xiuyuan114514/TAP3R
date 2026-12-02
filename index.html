@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261201r">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script defer src="./static/js/main.js"></script>
@@ -136,20 +136,21 @@
     <h2 class="title is-3 has-text-centered">How TAP3R works</h2>
     <img class="figure-img" src="./static/images/method_overview.jpg" alt="TAP3R method overview">
     <p class="caption"><b>Method overview.</b> TAP3R encodes each incoming frame once and updates slow and fast memories through a shared frozen decoder, using decaying and discrepancy-dependent write rates, respectively. Pose fusion combines fast-state relative motion with the slow-state pose reference, using a rotation-consistency gate. The fused poses define the output trajectory and transform slow-state point maps into world coordinates.</p>
-    <div class="rule-tabs">
-      <button class="rule-tab" data-k="cut3r">CUT3R</button>
-      <button class="rule-tab" data-k="ttt3r">TTT3R</button>
-      <button class="rule-tab is-active" data-k="tap3r">TAP3R (ours)</button>
-    </div>
+    <div class="rule-grid">
     <div class="rule-panel" data-k="cut3r">
-      <div class="eq">$$S_t = \tilde S_t \qquad (r_t = 1 \text{ for every token, every frame})$$</div>
+      <h3 class="rule-head">CUT3R</h3>
+      <div class="eq">$$S_t = \tilde S_t$$</div>
+      <p class="eq-note">$r_t = 1$ for every token, every frame.</p>
       <p>Every frame replaces the whole memory. CUT3R is trained on short clips; on long streams the repeated full overwrites erode what earlier frames contributed, and the trajectory drifts.</p>
     </div>
     <div class="rule-panel" data-k="ttt3r">
-      <div class="eq">$$S_t = (1-\beta_t)\odot S_{t-1} + \beta_t \odot \tilde S_t, \qquad \beta_t = \sigma\!\big(\operatorname{mean}\; Q_{S_{t-1}} K_{X_t}^{\top}\big)$$</div>
+      <h3 class="rule-head">TTT3R</h3>
+      <div class="eq">$$S_t = (1-\beta_t)\odot S_{t-1} + \beta_t \odot \tilde S_t,$$</div>
+      <div class="eq">$$\beta_t = \sigma\!\big(\operatorname{mean}\; Q_{S_{t-1}} K_{X_t}^{\top}\big)$$</div>
       <p>Each token gets its own rate from how strongly it attends to the new image. This helps, but nothing in the gate knows how long the stream has been running: its mean rate moves only from about 0.37 at frame 100 to 0.29 at frame 4,000.</p>
     </div>
-    <div class="rule-panel is-active" data-k="tap3r">
+    <div class="rule-panel rule-wide" data-k="tap3r">
+      <h3 class="rule-head">TAP3R (ours)</h3>
       <p><span class="key tap3r">Slow state: annealed writes.</span> One rate for every token, falling with the number of processed frames:</p>
       <div class="eq">$$S^{S}_t = (1-r_t)\, S^{S}_{t-1} + r_t\, \tilde S^{S}_t, \qquad r_t = \max\!\Big\{ r_{\min},\; r_0 \big(1 + t/\tau\big)^{-\beta} \Big\}$$</div>
       <p><span class="key tap3r">Fast state: discrepancy-adaptive writes.</span> Tokens whose candidate differs more from memory are written more:</p>
@@ -158,6 +159,7 @@
       <div class="eq">$$\widehat T_t = T_{t-1}\,(T^{F}_{t-1})^{-1}\,T^{F}_t, \qquad T_t = \widehat T_t \xrightarrow{\;\alpha\;} T^{S}_t \;\text{ if } \angle\big(\widehat R_t^{\top} R^{S}_t\big) \le \theta_{\max}$$</div>
       <p>The reconstruction is the slow state's camera-frame points placed with the fused pose. Both states share one image encoding and the frozen decoder; they are updated independently.</p>
       <p class="params">$r_0 = 0.17,\ \tau = 100,\ \beta = 0.75,\ r_{\min} = 0.01$; $r_F = 0.3$; $\alpha = 0.2,\ \theta_{\max} = 30^\circ$. Selected once on ScanNet training scans and fixed for every dataset. The schedule uses only the frame count, so it never needs to know when the stream will end.</p>
+    </div>
     </div>
   </div>
 </section>
