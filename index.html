@@ -246,13 +246,6 @@
     <h3 class="title is-5" style="margin-top:2rem">Reconstruction</h3>
     <img class="figure-img no-border" src="./static/images/recon_scannetpp.jpg" alt="reconstruction of two ScanNet++ streams">
     <p class="caption"><b>Reconstruction of two ScanNet++ streams at 60&nbsp;fps.</b> Each method's own point maps, its predicted cameras, and the ground-truth camera path in light purple, seen from the same viewpoint and at the same scale within each row. Below each panel: translation error (ATE) and rotation error (ARE) of the predicted cameras.</p>
-
-    <h3 class="title is-5" style="margin-top:2rem">A schedule for existing gates, too</h3>
-    <div class="content has-text-justified">
-      <p>The annealing schedule can also drive an existing token gate (TTT3R, FILT3R, ReCal3R): a single logit shift $b_t$ per frame sets the gate's mean rate to the schedule while keeping its token ordering,
-      $$r_{t,i} = \sigma\big(\operatorname{logit}(g_{t,i}) + b_t\big), \qquad \tfrac{1}{N}\textstyle\sum_i r_{t,i} = r_t .$$
-      See the paper for these plug-in results.</p>
-    </div>
   </div>
 </section>
 
