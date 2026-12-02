@@ -1,0 +1,86 @@
+/* TAP3R project page. Layout after the Nerfies template (https://github.com/nerfies/nerfies.github.io, CC BY-SA 4.0)
+   and the TTT3R page (https://rover-xingyu.github.io/TTT3R/). */
+:root {
+  --c-tap3r: #009E73; --c-slow: #D55E00; --c-cut3r: #7C8088; --c-ttt3r: #0072B2; --c-reject: #E11E1E;
+  --ink: #222; --muted: #666; --rule: #e6e6e6; --panel: #f5f5f5;
+}
+body { font-family: 'Noto Sans', sans-serif; color: var(--ink); background: #fff; }
+.publication-title, .title, .subtitle { font-family: 'Google Sans', 'Noto Sans', sans-serif !important; }
+.publication-title { font-weight: 600; letter-spacing: -0.01em; }
+.publication-title .ours { color: var(--c-tap3r); }
+.publication-authors { font-family: 'Google Sans', sans-serif; }
+.publication-authors a { color: hsl(204, 86%, 53%) !important; }
+.publication-authors a:hover { text-decoration: underline; }
+.author-block { display: inline-block; margin: 0 0.35em; }
+.publication-venue { color: var(--muted); font-weight: 600; margin-top: 0.4rem; }
+.publication-links { margin-top: 0.9rem; }
+.link-block { display: inline-block; margin: 0.2rem 0.15rem; }
+.link-block a.button.is-disabled { opacity: 0.55; pointer-events: none; }
+.button.is-dark.is-rounded { background: #363636; }
+.tldr { font-size: 1.12rem; max-width: 880px; margin: 0 auto 1rem; text-align: center; }
+.tldr b { color: var(--c-tap3r); }
+
+.hero.teaser .hero-body { padding-top: 0; padding-bottom: 2rem; }
+.teaser video, .media-block video { width: 100%; border-radius: 6px; display: block; background: #fff; }
+.caption { color: var(--muted); font-size: 0.92rem; margin-top: 0.6rem; line-height: 1.45; }
+.caption b { color: var(--ink); }
+.section { padding: 2.6rem 1.5rem; }
+.section .title.is-3 { font-size: 2.45rem; margin-bottom: 1.2rem; }
+.section .title.is-5 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+@media (max-width: 768px) { .section .title.is-3 { font-size: 1.9rem; } .section .title.is-5 { font-size: 1.3rem; } }
+.content p { line-height: 1.6; }
+.figure-img { width: 100%; border-radius: 4px; border: 1px solid var(--rule); background: #fff; }
+.figure-img.no-border { border: none; border-radius: 0; }
+.key { font-weight: 600; }
+.key.tap3r { color: var(--c-tap3r); } .key.ttt3r { color: var(--c-ttt3r); } .key.cut3r { color: var(--c-cut3r); } .key.slow { color: var(--c-slow); } .key.reject { color: var(--c-reject); }
+
+/* scene selector (as the thumbnails of TTT3R's result sections) */
+.scene-tabs { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.scene-tab { border: 2px solid transparent; border-radius: 8px; padding: 0; background: none; cursor: pointer; width: 150px; text-align: center; }
+.scene-tab img { width: 100%; height: 96px; object-fit: cover; border-radius: 6px; display: block; }
+.scene-tab span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+.scene-tab.is-active { border-color: var(--c-tap3r); }
+.scene-tab.is-active span { color: var(--ink); font-weight: 600; }
+
+/* update-rule tabs */
+.rule-tabs { display: flex; justify-content: center; gap: 0.5rem; margin: 1rem 0 0.8rem; flex-wrap: wrap; }
+.rule-tab { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 0.35rem 1.1rem; cursor: pointer; font-family: 'Google Sans', sans-serif; font-weight: 600; }
+.rule-tab[data-k="cut3r"].is-active { background: var(--c-cut3r); border-color: var(--c-cut3r); color: #fff; }
+.rule-tab[data-k="ttt3r"].is-active { background: var(--c-ttt3r); border-color: var(--c-ttt3r); color: #fff; }
+.rule-tab[data-k="tap3r"].is-active { background: var(--c-tap3r); border-color: var(--c-tap3r); color: #fff; }
+.rule-panel { display: none; background: var(--panel); border-radius: 8px; padding: 1.1rem 1.3rem; }
+.rule-panel.is-active { display: block; }
+.rule-panel .eq { overflow-x: auto; padding: 0.3rem 0; }
+.rule-panel ul { margin-top: 0.4rem; }
+.params { font-size: 0.9rem; color: var(--muted); }
+
+/* charts */
+.chart-wrap { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 0.8rem 0.8rem 0.4rem; }
+.chart-wrap svg, .chart-wrap canvas { width: 100%; display: block; }
+.chart-controls { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin: 0.6rem 0 0.2rem; font-size: 0.92rem; }
+.chart-controls .buttons { margin-bottom: 0; }
+.chart-controls .button.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chart-legend { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+.chart-legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 0.35rem; border-radius: 2px; }
+.chart-legend i.dash { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px) !important; height: 2px; }
+.readout { font-family: 'Noto Sans Mono', ui-monospace, monospace; font-size: 0.86rem; text-align: center; color: var(--ink); min-height: 1.4em; margin-top: 0.3rem; }
+.readout .closed { color: var(--c-reject); font-weight: 700; }
+.ratevis { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1rem; align-items: center; }
+@media (max-width: 768px) { .ratevis { grid-template-columns: 1fr; } .scene-tab { width: 120px; } .scene-tab img { height: 76px; } }
+
+/* results table: ATE and ARE side by side */
+.results-table { font-size: 0.95rem; }
+.results-table th, .results-table td { text-align: right !important; padding: 0.38em 0.55em !important; white-space: nowrap; }
+.results-table th.method, .results-table td:first-child { text-align: left !important; }
+.results-table th.method { vertical-align: bottom; }
+.results-table th.grp { text-align: center !important; font-weight: 600; border-bottom: 2px solid #bbb; }
+.results-table .g2 { border-left: 2px solid #ddd; }
+.results-table tr.sep td { border-top: 2px solid #ccc; }
+.results-table tr.ours td { font-weight: 700; color: var(--c-tap3r); }
+.results-table .best { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.table-wrap { overflow-x: auto; }
+.related a { color: hsl(204, 86%, 45%); }
+pre.bibtex { background: var(--panel); border-radius: 6px; font-size: 0.85rem; white-space: pre-wrap; }
+.footer { padding: 2rem 1.5rem 3rem; background: #fafafa; }
+.footer p { font-size: 0.85rem; color: var(--muted); }
+.draft-banner { background: #fff7e0; color: #7a5a00; text-align: center; font-size: 0.85rem; padding: 0.4rem 1rem; }
