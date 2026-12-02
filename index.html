@@ -145,37 +145,37 @@
         <th class="ours"><span class="rule-head" data-k="tap3r">TAP3R (ours)</span></th>
       </tr></thead>
       <tbody>
-      <tr class="rowlab"><td colspan="3">How the memory is updated</td></tr>
+      <tr class="rowlab"><td colspan="3">Memory update</td></tr>
       <tr>
-        <td>$$S_t = \tilde S_t$$<p>The new candidate replaces the whole memory.</p></td>
-        <td>$$S_t = (1-\beta_t)\odot S_{t-1} + \beta_t \odot \tilde S_t$$<p>Each token mixes old and new.</p></td>
-        <td class="ours">$$S^{S}_t = (1-r_t)\, S^{S}_{t-1} + r_t\, \tilde S^{S}_t$$<p>Slow state: mixes old and new with one shared rate.</p></td>
+        <td>$$S_t = \tilde S_t$$<p>Full overwrite.</p></td>
+        <td>$$S_t = (1-\beta_t)\odot S_{t-1} + \beta_t \odot \tilde S_t$$<p>Per-token mix.</p></td>
+        <td class="ours">$$S^{S}_t = (1-r_t)\, S^{S}_{t-1} + r_t\, \tilde S^{S}_t$$<p>Slow state, one shared rate.</p></td>
       </tr>
-      <tr class="rowlab"><td colspan="3">How much is written (write rate)</td></tr>
+      <tr class="rowlab"><td colspan="3">Write rate</td></tr>
       <tr>
-        <td>$$r_t = 1$$<p>Every token, every frame.</p></td>
-        <td>$$\beta_t = \sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)$$<p>Per token, from how strongly it attends to the new image.</p></td>
-        <td class="ours">$$r_t = \max\!\big\{ r_{\min},\, r_0 (1 + t/\tau)^{-\beta} \big\}$$<p>Falls with the number of processed frames: 0.17 at the start, 0.01 by frame 4,000.</p></td>
+        <td>$$r_t = 1$$<p>All tokens, every frame.</p></td>
+        <td>$$\beta_t = \sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)$$<p>From attention to the new frame.</p></td>
+        <td class="ours">$$r_t = \max\!\big\{ r_{\min},\, r_0 (1 + t/\tau)^{-\beta} \big\}$$<p>Decays with frame count: 0.17 &rarr; 0.01.</p></td>
       </tr>
-      <tr class="rowlab"><td colspan="3">Where the camera pose comes from</td></tr>
+      <tr class="rowlab"><td colspan="3">Camera pose</td></tr>
       <tr>
-        <td><p>Read out of the same state.</p></td>
-        <td><p>Read out of the same state.</p></td>
-        <td class="ours"><p>A second, fast state writes more where the candidate differs from memory:</p>
+        <td><p>From the same state.</p></td>
+        <td><p>From the same state.</p></td>
+        <td class="ours"><p>Fast state, writes where memory disagrees:</p>
           $$r^{F}_{t,i} = \operatorname{clip}\!\Big( r_F \frac{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}{\overline{e}_t},\, 0.01,\, 0.95 \Big)$$
-          <p>The previous pose is moved by the fast state's motion, $\widehat T_t = T_{t-1}(T^{F}_{t-1})^{-1}T^{F}_t$, and pulled toward the slow pose only if their rotations agree:</p>
+          <p>Fast-state motion, pulled to the slow pose if rotations agree:</p>
           $$T_t = \widehat T_t \xrightarrow{\;\alpha\;} T^{S}_t \ \text{ if } \angle\big(\widehat R_t^{\top} R^{S}_t\big) \le \theta_{\max}$$</td>
       </tr>
-      <tr class="rowlab"><td colspan="3">On a long stream</td></tr>
+      <tr class="rowlab"><td colspan="3">Long streams</td></tr>
       <tr>
-        <td><p>Trained on short clips; repeated full overwrites erode what earlier frames contributed, and the trajectory drifts.</p></td>
-        <td><p>The rate does not know how long the stream has run: its mean moves only from about 0.37 at frame 100 to 0.29 at frame 4,000.</p></td>
-        <td class="ours"><p>Writes less and less, so the slow state becomes a stable memory of the scene; the fast state keeps the poses responsive.</p></td>
+        <td><p>Overwrites erase history; drifts.</p></td>
+        <td><p>Ignores stream length: 0.37 &rarr; 0.29 over frames 100&ndash;4,000.</p></td>
+        <td class="ours"><p>Stable memory, responsive poses.</p></td>
       </tr>
       </tbody>
     </table>
     </div>
-    <p class="params">TAP3R's reconstruction is the slow state's camera-frame points placed with the fused pose; both states share one image encoding and the frozen decoder. $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75,\ r_{\min} = 0.01$; $r_F = 0.3$; $\alpha = 0.2,\ \theta_{\max} = 30^\circ$, selected once on ScanNet training scans and fixed for every dataset. The schedule uses only the frame count, so it never needs to know when the stream will end.</p>
+    <p class="params">TAP3R points come from the slow state, poses from the fusion. $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75,\ r_{\min} = 0.01$; $r_F = 0.3$; $\alpha = 0.2,\ \theta_{\max} = 30^\circ$, set once on ScanNet training scans for all datasets.</p>
   </div>
 </section>
 
