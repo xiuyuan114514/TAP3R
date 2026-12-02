@@ -52,7 +52,8 @@ body { font-family: 'Noto Sans', sans-serif; color: var(--ink); background: #fff
 .rule-panel[data-k="cut3r"] .rule-head { background: var(--c-cut3r); }
 .rule-panel[data-k="ttt3r"] .rule-head { background: var(--c-ttt3r); }
 .rule-panel[data-k="tap3r"] .rule-head { background: var(--c-tap3r); }
-.rule-panel .eq-note { text-align: center; color: var(--muted); margin-top: -0.3rem; }
+.rule-panel .eq-note { text-align: center; color: var(--muted); margin: -0.3rem 0 0.7rem; }
+.rule-panel .eq:has(+ .eq) .katex-display { margin-bottom: 0.2em; } .rule-panel .eq + .eq .katex-display { margin-top: 0.2em; }
 @media (max-width: 768px) { .rule-grid { grid-template-columns: minmax(0, 1fr); } }
 .rule-tab { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 0.35rem 1.1rem; cursor: pointer; font-family: 'Google Sans', sans-serif; font-weight: 600; }
 .rule-tab[data-k="cut3r"].is-active { background: var(--c-cut3r); border-color: var(--c-cut3r); color: #fff; }
