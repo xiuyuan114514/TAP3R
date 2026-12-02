@@ -14,7 +14,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script defer src="./static/js/main.js"></script>
-  <script defer src="./static/js/horizon.js"></script>
   <script defer src="./static/js/ratevis.js"></script>
 </head>
 <body>
@@ -100,33 +99,6 @@
       <source src="./static/videos/recon_hallway_iphone.mp4?v=20261201b" type="video/mp4">
     </video>
     <p class="caption">A 12-second iPhone 15 Pro video walking down a corridor and turning to a door (751 frames at 60&nbsp;fps, portrait, no ground truth), reconstructed by all three methods in the same way. For this clip each method keeps the 60% most confident pixels of every frame (as in the paper's figures) instead of a fixed confidence threshold: TAP3R's slow state, whose write rate has annealed by then, gives the views after the first few seconds low absolute confidence, and a fixed threshold drops them. Forward motion past blank walls is hard for all three methods; the later views appear as fragments near the camera path. Without ground truth this is a visual comparison only.</p>
-  </div>
-</section>
-
-<!-- ============================================================ motivation -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Motivation: the right write rate depends on the horizon</h2>
-    <div class="content has-text-justified">
-      <p>A recurrent reconstruction model keeps a fixed-size state $S$ and, at every frame, blends in the candidate state $\tilde S_t$ produced by its decoder:
-      $$S_t = (1 - r_t) \odot S_{t-1} + r_t \odot \tilde S_t .$$
-      The <b>write rate</b> $r_t$ decides how much of the memory each frame replaces. <span class="key cut3r">CUT3R</span> overwrites the whole state ($r_t = 1$). <span class="key ttt3r">TTT3R</span> turns $r_t$ into a per-token gate computed from state&ndash;image attention; its mean over tokens changes little with stream length (about 0.37 at frame 100 and 0.29 at frame 4,000 on the streams below).</p>
-      <p>We replace the gate with a single constant rate and sweep it. The best constant is not a fixed number: it is 0.15 over the first 100 frames and 0.02 over 3,000 frames. <b>The longer the stream, the less each frame should write.</b> Drag through the horizons:</p>
-    </div>
-    <div class="chart-wrap">
-      <svg id="horizon-chart" viewBox="0 0 900 400" role="img" aria-label="ATE versus constant write rate"></svg>
-      <div class="chart-controls">
-        <span>Horizon $T$ (first $T$ frames):</span>
-        <div class="buttons has-addons" id="horizon-buttons"></div>
-      </div>
-      <div class="chart-legend">
-        <span style="color:#333"><i style="background:#333"></i>constant write rate (sweep)</span>
-        <span style="color:var(--c-cut3r)"><i class="dash"></i>CUT3R</span>
-        <span style="color:var(--c-ttt3r)"><i class="dash"></i>TTT3R</span>
-        <span style="color:var(--c-tap3r)"><i class="dash"></i>annealed schedule (TAP3R slow state)</span>
-      </div>
-    </div>
-    <p class="caption">Mean ATE over held-out ScanNet++ streams (30&nbsp;fps, stride 1) for the first $T$ frames of each stream, Sim(3)-aligned; star = best constant at that horizon. Streams shorter than $T$ drop out (46 streams up to $T = 1000$, 35 at 3,000, 16 at 4,500), so the curves of different horizons are not on the same streams. The paper also shows that, at a fixed mean rate, how the rate is split across tokens matters much less than its overall level on long indoor streams.</p>
   </div>
 </section>
 
