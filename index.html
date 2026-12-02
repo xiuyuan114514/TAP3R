@@ -91,7 +91,11 @@
 <!-- ============================================================ iPhone clip -->
 <section class="section" id="iphone">
   <div class="container is-max-desktop">
-    <h3 class="title is-5">A casual iPhone video</h3>
+    <h3 class="title is-5">Casual iPhone videos</h3>
+    <video autoplay muted loop playsinline controls preload="auto" poster="./static/images/poster_iphone_IMG_3054.jpg" style="width:100%;border-radius:6px">
+      <source src="./static/videos/recon_iphone_IMG_3054.mp4?v=20261201c" type="video/mp4">
+    </video>
+    <p class="caption">A 25-second iPhone video walking once around a meeting table (1,525 frames at 60&nbsp;fps, landscape, no ground truth), reconstructed by all three methods in the same way and shown with the same confidence threshold as the ScanNet++ videos. TAP3R's camera path closes the loop and the room keeps single walls; TTT3R's path wanders and its walls double, and CUT3R loses the layout. Without ground truth this is a visual comparison only.</p>
     <video autoplay muted loop playsinline controls preload="auto" poster="./static/images/poster_hallway_iphone.jpg" style="width:100%;border-radius:6px">
       <source src="./static/videos/recon_hallway_iphone.mp4?v=20261201b" type="video/mp4">
     </video>
