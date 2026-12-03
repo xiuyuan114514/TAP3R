@@ -43,10 +43,10 @@
   <div class="container is-max-desktop">
     <div class="hero-body">
       <p class="tldr"><b>TL;DR:</b> write less as you remember more. TAP3R anneals how strongly a recurrent 3D reconstruction model overwrites its memory as the stream grows. Training-free, on the frozen CUT3R backbone.</p>
-      <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_scannetpp_09c1414f1b.jpg">
-        <source src="./static/videos/recon_scannetpp_09c1414f1b.mp4?v=20261201b" type="video/mp4">
+      <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_iphone_IMG_3058.jpg">
+        <source src="./static/videos/recon_iphone_IMG_3058.mp4?v=20261202" type="video/mp4">
       </video>
-      <p class="caption">Online reconstruction of a 4,500-frame ScanNet++ stream (60&nbsp;fps). Each method's own point maps placed with its own camera poses, same viewpoint for all three. <span class="key cut3r">CUT3R</span> overwrites its memory at every frame and drifts apart; <span class="key ttt3r">TTT3R</span> gates the write per token; <span class="key tap3r">TAP3R</span> lowers the write rate as the stream grows.</p>
+      <p class="caption">Online reconstruction of a casual iPhone video looping through a building lobby (3,524 frames, 60&nbsp;fps, about 2&times; speed). Each method's own point maps placed with its own camera poses, same viewpoint for all three. <span class="key cut3r">CUT3R</span> overwrites its memory at every frame and collapses; <span class="key ttt3r">TTT3R</span> gates the write per token and folds the hall; <span class="key tap3r">TAP3R</span> lowers the write rate as the stream grows, keeps the lobby and closes the loop.</p>
     </div>
   </div>
 </section>
@@ -84,21 +84,6 @@
       </video>
     </div>
     <p class="caption">Held-out ScanNet++ streams, first 4,500 frames at 60&nbsp;fps, shown at 20&nbsp;s (one video frame every ~7.5 input frames). All panels share one viewpoint per stream: frame&nbsp;0 is processed identically by every method, so their reconstructions start in the same coordinate frame. Lines: each method's camera path; pyramid: its current camera.</p>
-  </div>
-</section>
-
-<!-- ============================================================ iPhone clip -->
-<section class="section" id="iphone">
-  <div class="container is-max-desktop">
-    <h3 class="title is-5">Casual iPhone videos</h3>
-    <video autoplay muted loop playsinline controls preload="auto" poster="./static/images/poster_iphone_IMG_3054.jpg" style="width:100%;border-radius:6px">
-      <source src="./static/videos/recon_iphone_IMG_3054.mp4?v=20261201c" type="video/mp4">
-    </video>
-    <p class="caption">A 25-second iPhone video walking once around a meeting table (1,525 frames at 60&nbsp;fps, landscape, no ground truth), reconstructed by all three methods in the same way and shown with the same confidence threshold as the ScanNet++ videos. TAP3R's camera path closes the loop and the room keeps single walls; TTT3R's path wanders and its walls double, and CUT3R loses the layout. Without ground truth this is a visual comparison only.</p>
-    <video autoplay muted loop playsinline controls preload="auto" poster="./static/images/poster_hallway_iphone.jpg" style="width:100%;border-radius:6px">
-      <source src="./static/videos/recon_hallway_iphone.mp4?v=20261201b" type="video/mp4">
-    </video>
-    <p class="caption">A 12-second iPhone 15 Pro video walking down a corridor and turning to a door (751 frames at 60&nbsp;fps, portrait, no ground truth), reconstructed by all three methods in the same way. For this clip each method keeps the 60% most confident pixels of every frame (as in the paper's figures) instead of a fixed confidence threshold: TAP3R's slow state, whose write rate has annealed by then, gives the views after the first few seconds low absolute confidence, and a fixed threshold drops them. Forward motion past blank walls is hard for all three methods; the later views appear as fragments near the camera path. Without ground truth this is a visual comparison only.</p>
   </div>
 </section>
 
