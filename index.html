@@ -44,7 +44,7 @@
       <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_iphone_IMG_3058.jpg">
         <source src="./static/videos/recon_iphone_IMG_3058.mp4?v=20261202" type="video/mp4">
       </video>
-      <p class="caption">Online reconstruction of a casual iPhone video looping through a building lobby (3,524 frames, 60&nbsp;fps, about 2&times; speed). Each method's own point maps placed with its own camera poses, same viewpoint for all three. <span class="key cut3r">CUT3R</span> overwrites its memory at every frame and collapses; <span class="key ttt3r">TTT3R</span> gates the write per token and folds the hall; <span class="key tap3r">TAP3R</span> lowers the write rate as the stream grows, keeps the lobby and closes the loop.</p>
+      <p class="caption">Online reconstruction of a casual iPhone video looping through a building lobby (3,524 frames, 60&nbsp;fps, about 2&times; speed).</p>
     </div>
   </div>
 </section>
@@ -133,7 +133,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Write-rate visualization</h2>
     <div class="content has-text-justified">
-      <p>Mean write rate at every frame, synced with the input video. <span class="key cut3r">CUT3R</span> writes everything at every frame. <span class="key ttt3r">TTT3R</span>'s gate stays between 0.3 and 0.4. <span class="key tap3r">TAP3R</span>'s slow state decays from 0.17 to 0.028 by frame 1,000 and reaches its floor of 0.01 near frame 4,300. <span class="key reject">Red ticks</span> mark frames where the slow pose is rejected.</p>
+      <p>Mean write rate at every frame, synced with the input video. <span class="key cut3r">CUT3R</span> writes everything at every frame. <span class="key reject">Red ticks</span> mark frames where the slow pose is rejected.</p>
     </div>
     <div class="scene-tabs" data-target="rate-video" data-src="./static/videos/input_{scene}.mp4?v=20261201b" data-rates="./static/data/rates_{scene}.json">
       <button class="scene-tab is-active" data-scene="scannetpp_286b55a2bf"><img src="./static/images/thumb_scannetpp_286b55a2bf.jpg" alt="two rooms"><span>Two rooms</span></button>
@@ -151,7 +151,7 @@
       </div>
     </div>
     <div class="readout" id="rate-readout"></div>
-    <p class="caption">Log scale. Frame&nbsp;0 is a full write for every method.</p>
+    <p class="caption">Log scale.</p>
   </div>
 </section>
 
@@ -160,13 +160,9 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Why a fast state?</h2>
     <div class="content has-text-justified">
-      <p>Writing less makes the slow state a stable geometric memory. It also makes the slow state react slowly, so on rare frames its pose readout jumps by tens of degrees. TAP3R therefore runs a second, fast state on the same encoding and fuses the two trajectories. If the slow pose and the fast motion differ by more than 30&deg;, the fusion gate ignores the slow pose and places the frame with the fast state's relative motion.</p>
+      <p>Writing less makes the slow state a stable geometric memory. It also makes the slow state react slowly, so on rare frames its pose readout jumps by tens of degrees. TAP3R therefore runs a second, fast state on the same encoding and fuses the two trajectories. If the slow pose and the fast motion differ by more than a threshold, the fusion gate ignores the slow pose and uses only the fast state's pose.</p>
     </div>
-    <video autoplay muted loop playsinline controls preload="auto" style="width:100%;border-radius:6px">
-      <source src="./static/videos/slow_vs_tap3r_scannetpp_286b55a2bf.mp4?v=20261201b" type="video/mp4">
-    </video>
-    <p class="caption">Same point maps, different poses. <span class="key slow">Slow state alone</span> places the frames whose pose the gate rejects (red) with its own pose and builds a ghost wall turned by about 90&deg;; <span class="key tap3r">TAP3R</span> places them with the fast state's motion, next to the room.</p>
-    <img class="figure-img" src="./static/images/why_fast_state.jpg" alt="slow state alone versus TAP3R" style="margin-top:1.2rem">
+    <img class="figure-img" src="./static/images/why_fast_state.jpg" alt="slow state alone versus TAP3R">
     <p class="caption"><b>Why TAP3R needs the fast state.</b> Where the gate rejects the slow pose, the slow state alone misplaces the camera and its geometry; TAP3R does not. Angles: rotation of the drawn camera from the true one. Both columns use the same point maps; only the poses differ. Over ScanNet++ at 60&nbsp;fps and 4,500 frames, rotational RPE falls from 2.246&deg; (slow state alone) to 0.658&deg; (TAP3R) at comparable ATE.</p>
   </div>
 </section>
