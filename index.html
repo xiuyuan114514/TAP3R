@@ -104,13 +104,13 @@
       <tr class="rowlab"><td colspan="3">Memory update</td></tr>
       <tr>
         <td>$$S_t = \tilde S_t$$<p>Full overwrite.</p></td>
-        <td>$$S_t = (1-\beta_t)\odot S_{t-1} + \beta_t \odot \tilde S_t$$<p>Per-token mix.</p></td>
+        <td>$$S_t = (1-r_t)\odot S_{t-1} + r_t \odot \tilde S_t$$<p>Per-token mix.</p></td>
         <td class="ours">$$S^{S}_t = (1-r_t)\, S^{S}_{t-1} + r_t\, \tilde S^{S}_t$$<p>Slow state, one shared rate.</p></td>
       </tr>
       <tr class="rowlab"><td colspan="3">Write rate</td></tr>
       <tr>
         <td>$$r_t = 1$$<p>All tokens, every frame.</p></td>
-        <td>$$\beta_t = \sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)$$<p>From attention to the new frame.</p></td>
+        <td>$$r_t = \sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)$$<p>From attention to the new frame.</p></td>
         <td class="ours">$$r_t = \max\!\big\{ r_{\min},\, r_0 (1 + t/\tau)^{-\beta} \big\}$$<p>Decays with frame count: 0.17 &rarr; 0.01.</p></td>
       </tr>
       <tr class="rowlab"><td colspan="3">Camera pose</td></tr>
