@@ -98,13 +98,14 @@ pre.bibtex { background: var(--panel); border-radius: 6px; font-size: 0.85rem; w
 
 /* method rules as one three-column comparison table: same row = same question, TAP3R column tinted */
 .cmp3-wrap { overflow-x: auto; position: relative; margin-top: 1.2rem; background: #fff; border: 1px solid var(--rule); border-radius: 8px; }
-.cmp3 { width: 100%; min-width: 760px; border-collapse: collapse; table-layout: fixed; }
+.cmp3 { width: 100%; min-width: 760px; border-collapse: collapse; table-layout: auto; }
 .cmp3 col.ours, .cmp3 .ours { background: #eef8f4; }
-.cmp3 th { padding: 0.9rem 0.8rem 0.4rem; text-align: center; vertical-align: middle; }
-.cmp3 td { padding: 0.2rem 0.9rem 0.7rem; vertical-align: top; font-size: 0.95rem; line-height: 1.45; }
+.cmp3 th { padding: 0.7rem 0.9rem 0.3rem; text-align: left; vertical-align: middle; }
+.cmp3 td { padding: 0.1rem 0.9rem 0.45rem; vertical-align: top; font-size: 0.95rem; line-height: 1.45; }
 .cmp3 td p { margin: 0.2rem 0 0.3rem; }
-.cmp3 td .katex-display { margin: 0.45em 0; font-size: 0.92em; overflow-x: auto; overflow-y: hidden; position: relative; }
-.cmp3 tr.rowlab td { padding: 0.55rem 0.9rem 0.1rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); border-top: 1px solid var(--rule); background: transparent; }
+.cmp3 td .katex-display { margin: 0.25em 0; font-size: 0.92em; overflow-x: auto; overflow-y: hidden; position: relative; text-align: left; }
+.cmp3 td .katex-display > .katex { text-align: left; }
+.cmp3 tr.rowlab td { padding: 0.45rem 0.9rem 0; font-size: 0.8rem; font-weight: 600; color: var(--muted); border-top: 1px solid var(--rule); background: transparent; }
 .cmp3 .rule-head { margin: 0 !important; }
 .rule-head[data-k="cut3r"] { background: var(--c-cut3r); } .rule-head[data-k="ttt3r"] { background: var(--c-ttt3r); } .rule-head[data-k="tap3r"] { background: var(--c-tap3r); }
 .cmp3-wrap + .params { margin-top: 0.7rem; }
@@ -119,7 +120,7 @@ pre.bibtex { background: var(--panel); border-radius: 6px; font-size: 0.85rem; w
   .cmp3, .cmp3 tbody, .cmp3 tr, .cmp3 td { display: block; width: 100%; }
   .cmp3 tr.rowlab td { padding: 0.6rem 0.9rem 0.3rem; font-size: 0.9rem; color: var(--ink, #333); background: #f5f5f5; }
   .cmp3 tr.rowlab:first-child td { border-top: 0; }
-  .cmp3 td[data-m] { padding: 0.55rem 0.9rem 0.5rem; border-top: 1px solid #eee; }
+  .cmp3 td[data-m] { padding: 0.45rem 0.9rem 0.35rem; border-top: 1px solid #eee; }
   .cmp3 td[data-m]::before { content: attr(data-m); display: inline-block; color: #fff; font-size: 0.75rem; font-weight: 700;
     padding: 0.08rem 0.6rem; border-radius: 999px; margin-bottom: 0.15rem; }
   .cmp3 td[data-k="cut3r"]::before { background: var(--c-cut3r); }
