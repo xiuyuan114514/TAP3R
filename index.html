@@ -124,7 +124,7 @@
       </tbody>
     </table>
     </div>
-    <p class="params">$S$ / $F$: slow / fast state; $\operatorname{Dec}$: frozen CUT3R decoder; $\Delta T^{F}_t = (T^{F}_{t-1})^{-1} T^{F}_t$: fast-state motion. TAP3R points come from $S^{S}$, poses from the fusion. $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75$, floor $r_{\min} = 0.01$; fast rate per token $r^{F}_{t,i} = r_F\, e_{t,i} / \bar e_t$ with $e_{t,i} = \lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert$, $r_F = 0.3$, clipped to $[0.01, 0.95]$; $\alpha = 0.2$, correction skipped when the two rotations differ by more than $\theta_{\max} = 30^\circ$. Set once on ScanNet training scans for all datasets.</p>
+    <p class="params">Parameters: $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75$, floor $r_{\min} = 0.01$; $r_F = 0.3$, $r^{F} \in [0.01, 0.95]$; $\alpha = 0.2,\ \theta_{\max} = 30^\circ$. Set once on ScanNet training scans and used for all datasets.</p>
   </div>
 </section>
 
@@ -133,7 +133,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Write-rate visualization</h2>
     <div class="content has-text-justified">
-      <p>Where TTT3R visualizes <i>which tokens</i> are written, the quantity that matters for long streams is <i>how much</i> is written. Below, the mean write rate of each method at every frame of the stream, synchronized with the input video. <span class="key cut3r">CUT3R</span> writes everything at every frame. <span class="key ttt3r">TTT3R</span>'s attention gate stays between about 0.3 and 0.4 for the whole stream. <span class="key tap3r">TAP3R</span>'s slow state anneals from 0.17 to 0.10 by frame 100, 0.028 by frame 1,000 and its floor of 0.01 near frame 4,300, while its fast state keeps a mean rate near 0.3 to follow the camera. <span class="key reject">Red ticks</span> mark frames where the fusion gate rejects the slow pose.</p>
+      <p>Mean write rate at every frame, synced with the input video. <span class="key cut3r">CUT3R</span> writes everything at every frame. <span class="key ttt3r">TTT3R</span>'s gate stays between 0.3 and 0.4. <span class="key tap3r">TAP3R</span>'s slow state decays from 0.17 to 0.028 by frame 1,000 and reaches its floor of 0.01 near frame 4,300. <span class="key reject">Red ticks</span> mark frames where the slow pose is rejected.</p>
     </div>
     <div class="scene-tabs" data-target="rate-video" data-src="./static/videos/input_{scene}.mp4?v=20261201b" data-rates="./static/data/rates_{scene}.json">
       <button class="scene-tab is-active" data-scene="scannetpp_286b55a2bf"><img src="./static/images/thumb_scannetpp_286b55a2bf.jpg" alt="two rooms"><span>Two rooms</span></button>
@@ -151,7 +151,7 @@
       </div>
     </div>
     <div class="readout" id="rate-readout"></div>
-    <p class="caption">Log scale. TTT3R's per-frame gate mean comes from the paper's evaluation run on the same stream and frames; TAP3R's slow rate is the schedule above (frame&nbsp;0 is a full write for every method); fusion-gate decisions come from the TAP3R run shown in the videos.</p>
+    <p class="caption">Log scale. Frame&nbsp;0 is a full write for every method.</p>
   </div>
 </section>
 
