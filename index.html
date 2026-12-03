@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261202n">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261202p">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script defer src="./static/js/main.js"></script>
@@ -94,7 +94,7 @@
     <p class="caption"><b>Method overview.</b> TAP3R encodes each incoming frame once and updates slow and fast memories through a shared frozen decoder, using decaying and discrepancy-dependent write rates, respectively. Pose fusion combines fast-state relative motion with the slow-state pose reference, using a rotation-consistency gate. The fused poses define the output trajectory and transform slow-state point maps into world coordinates.</p>
     <div class="cmp3-wrap">
     <table class="cmp3">
-      <colgroup><col><col><col class="ours"></colgroup>
+      <colgroup><col class="m-cut3r"><col class="m-ttt3r"><col class="ours"></colgroup>
       <thead><tr>
         <th><span class="rule-head" data-k="cut3r">CUT3R</span></th>
         <th><span class="rule-head" data-k="ttt3r">TTT3R</span></th>
@@ -103,24 +103,24 @@
       <tbody>
       <tr class="rowlab"><td colspan="3">Memory update</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$S_t = \tilde S_t$$</td>
-        <td data-m="TTT3R" data-k="ttt3r">$$S_t = (1-r_t)\odot S_{t-1} + r_t \odot \tilde S_t$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{S}_t = (1-r_t)\, S^{S}_{t-1} + r_t\, \tilde S^{S}_t$$
-          $$S^{F}_t = (1-r^{F}_t)\odot S^{F}_{t-1} + r^{F}_t \odot \tilde S^{F}_t$$</td>
+        <td data-m="CUT3R" data-k="cut3r">$$S_t = \textcolor{#8a8f98}{\tilde S_t}$$</td>
+        <td data-m="TTT3R" data-k="ttt3r">$$S_t = (1-\textcolor{#0072B2}{r_t})\odot S_{t-1} + \textcolor{#0072B2}{r_t} \odot \tilde S_t$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{S}_t = (1-\textcolor{#00805c}{r_t})\, S^{S}_{t-1} + \textcolor{#00805c}{r_t}\, \tilde S^{S}_t$$
+          $$S^{F}_t = (1-\textcolor{#00805c}{r^{F}_t})\odot S^{F}_{t-1} + \textcolor{#00805c}{r^{F}_t} \odot \tilde S^{F}_t$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Write rate</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$r_t = 1$$</td>
-        <td data-m="TTT3R" data-k="ttt3r">$$r_t = \sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r_t = \max\!\big\{ r_{\min},\, r_0 (1 + t/\tau)^{-\beta} \big\}$$
-          $$r^{F}_{t,i} = \operatorname{clip}\!\Big( r_F \frac{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}{\overline{e}_t},\, 0.01,\, 0.95 \Big)$$</td>
+        <td data-m="CUT3R" data-k="cut3r">$$r_t = \textcolor{#8a8f98}{1}$$</td>
+        <td data-m="TTT3R" data-k="ttt3r">$$r_t = \textcolor{#0072B2}{\sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)}$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r_t = \textcolor{#00805c}{\max\!\big\{ r_{\min},\, r_0 (1 + t/\tau)^{-\beta} \big\}}$$
+          $$r^{F}_{t,i} = \textcolor{#00805c}{\operatorname{clip}\!\Big( r_F \frac{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}{\overline{e}_t},\, 0.01,\, 0.95 \Big)}$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Camera pose</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$T_t = \operatorname{Dec}(S_{t-1}, I_t)$$</td>
-        <td data-m="TTT3R" data-k="ttt3r">$$T_t = \operatorname{Dec}(S_{t-1}, I_t)$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$\widehat T_t = T_{t-1}\,(T^{F}_{t-1})^{-1}\, T^{F}_t$$
-          $$T_t = \widehat T_t \xrightarrow{\;\alpha\;} T^{S}_t \ \text{ if } \angle\big(\widehat R_t^{\top} R^{S}_t\big) \le \theta_{\max}$$</td>
+        <td data-m="CUT3R" data-k="cut3r">$$T_t = \textcolor{#8a8f98}{\operatorname{Dec}(S_{t-1}, I_t)}$$</td>
+        <td data-m="TTT3R" data-k="ttt3r">$$T_t = \textcolor{#0072B2}{\operatorname{Dec}(S_{t-1}, I_t)}$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$\widehat T_t = T_{t-1}\,\textcolor{#00805c}{(T^{F}_{t-1})^{-1}\, T^{F}_t}$$
+          $$T_t = \widehat T_t \textcolor{#00805c}{\xrightarrow{\;\alpha\;} T^{S}_t} \ \text{ if } \angle\big(\widehat R_t^{\top} R^{S}_t\big) \le \theta_{\max}$$</td>
       </tr>
       </tbody>
     </table>
