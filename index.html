@@ -44,7 +44,7 @@
       <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_iphone_IMG_3058.jpg">
         <source src="./static/videos/recon_iphone_IMG_3058.mp4?v=20261202" type="video/mp4">
       </video>
-      <p class="caption">Online reconstruction of a casual iPhone video looping through a building lobby (3,524 frames, 60&nbsp;fps, about 2&times; speed).</p>
+      <p class="caption">Online reconstruction of a casual iPhone video looping through a building lobby. The video has 3,524 frames at 60&nbsp;fps and plays at about 2&times; speed.</p>
     </div>
   </div>
 </section>
@@ -57,8 +57,8 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>Streaming 3D reconstruction requires recurrent models to integrate new observations while retaining geometric information from earlier frames. Repeated strong updates to a fixed-size latent state can erode this accumulated evidence, leading to trajectory drift over long sequences.
-          We find that the preferred memory write rate decreases with sequence horizon, and that its overall magnitude matters more than its allocation across tokens on long indoor streams. Motivated by these findings, we introduce TAP3R, a training-free streaming reconstruction method with slow and fast recurrent states. A calibrated temporal write rate annealing schedule reduces the slow state's write rate as observations accumulate to preserve geometric context, while a discrepancy-adaptive fast state tracks local motion. Gated pose fusion combines fast relative motion with the slow-state pose reference to maintain global consistency and accurate local tracking. Both states share a frozen backbone but are updated independently. The annealing schedule can also control the mean write rate of existing adaptive gates while preserving their token-wise ordering.
-          On held-out ScanNet++ at 60&nbsp;fps and 4,500 frames, TAP3R achieves 0.225&nbsp;m absolute trajectory error (ATE) compared with 1.070&nbsp;m for TTT3R. Compared with its slow state alone, it reduces rotational relative pose error (RPE) from 2.246&deg; to 0.658&deg; while retaining comparable trajectory accuracy.</p>
+          We find that the preferred memory write rate decreases with sequence horizon, and that its overall magnitude matters more than its allocation across tokens on long indoor streams. Motivated by these findings, we design TAP3R as a training-free streaming reconstruction method with slow and fast recurrent states. A calibrated temporal write rate annealing schedule reduces the slow state's write rate as observations accumulate to preserve geometric context, while a discrepancy-adaptive fast state tracks local motion. Gated pose fusion combines fast relative motion with the slow-state pose reference to maintain global consistency and accurate local tracking. Both states share a frozen backbone but are updated independently. The annealing schedule can also control the mean write rate of existing adaptive gates while preserving their token-wise ordering.
+          On held-out ScanNet++ at 60&nbsp;fps and 4,500 frames, TAP3R achieves an absolute trajectory error of 0.225&nbsp;m compared with 1.070&nbsp;m for TTT3R. Compared with its slow state alone, it reduces rotational relative pose error from 2.246&deg; to 0.658&deg; while retaining comparable trajectory accuracy.</p>
         </div>
       </div>
     </div>
@@ -70,7 +70,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Long-horizon reconstruction</h2>
     <div class="content has-text-justified">
-      <p>Recurrent models such as CUT3R keep a fixed-size memory and can run on arbitrarily long streams, but their reconstructions degrade as the stream grows. TAP3R keeps the backbone frozen and changes only how strongly each frame is written into memory. Pick a stream:</p>
+      <p>Recurrent models such as CUT3R keep a fixed-size memory and can run on arbitrarily long streams, but their reconstructions degrade as the stream grows. TAP3R keeps the backbone frozen and changes only how strongly each frame is written into memory. Pick a stream below.</p>
     </div>
     <div class="scene-tabs" data-target="recon-video" data-src="./static/videos/recon_{scene}.mp4?v=20261201b">
       <button class="scene-tab is-active" data-scene="scannetpp_09c1414f1b" data-caption="09c1414f1b"><img src="./static/images/thumb_scannetpp_09c1414f1b.jpg" alt="living room"><span>Living room</span></button>
@@ -124,7 +124,7 @@
       </tbody>
     </table>
     </div>
-    <p class="params">Parameters: $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75$, floor $r_{\min} = 0.01$; $r_F = 0.3$, $r^{F} \in [0.01, 0.95]$; $\alpha = 0.2,\ \theta_{\max} = 30^\circ$. Set once on ScanNet training scans and used for all datasets.</p>
+    <p class="params">We set $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75,\ r_{\min} = 0.01$, $r_F = 0.3$, $r^{F} \in [0.01, 0.95]$, $\alpha = 0.2$ and $\theta_{\max} = 30^\circ$ once on ScanNet training scans and use them for all datasets.</p>
   </div>
 </section>
 
@@ -133,7 +133,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Write-rate visualization</h2>
     <div class="content has-text-justified">
-      <p>Mean write rate at every frame, synced with the input video. <span class="key cut3r">CUT3R</span> writes everything at every frame. <span class="key reject">Red ticks</span> mark frames where the slow pose is rejected.</p>
+      <p>The chart shows the mean write rate at every frame, synced with the input video. <span class="key cut3r">CUT3R</span> writes everything at every frame. <span class="key reject">Red ticks</span> mark frames with a rejected slow pose.</p>
     </div>
     <div class="scene-tabs" data-target="rate-video" data-src="./static/videos/input_{scene}.mp4?v=20261201b" data-rates="./static/data/rates_{scene}.json">
       <button class="scene-tab is-active" data-scene="scannetpp_286b55a2bf"><img src="./static/images/thumb_scannetpp_286b55a2bf.jpg" alt="two rooms"><span>Two rooms</span></button>
@@ -144,7 +144,7 @@
       <div class="chart-wrap"><canvas id="rate-chart" width="900" height="560"></canvas>
         <div class="chart-legend">
           <span style="color:var(--c-cut3r)"><i style="background:var(--c-cut3r)"></i>CUT3R</span>
-          <span style="color:var(--c-ttt3r)"><i style="background:var(--c-ttt3r)"></i>TTT3R (mean gate)</span>
+          <span style="color:var(--c-ttt3r)"><i style="background:var(--c-ttt3r)"></i>TTT3R mean gate</span>
           <span style="color:var(--c-tap3r)"><i style="background:var(--c-tap3r)"></i>TAP3R slow state</span>
           <span style="color:var(--c-reject)"><i style="background:var(--c-reject)"></i>slow pose rejected</span>
         </div>
@@ -163,7 +163,7 @@
       <p>Writing less makes the slow state a stable geometric memory. It also makes the slow state react slowly, so on rare frames its pose readout jumps by tens of degrees. TAP3R therefore runs a second, fast state on the same encoding and fuses the two trajectories. If the slow pose and the fast motion differ by more than a threshold, the fusion gate ignores the slow pose and uses only the fast state's pose.</p>
     </div>
     <img class="figure-img" src="./static/images/why_fast_state.jpg" alt="slow state alone versus TAP3R">
-    <p class="caption"><b>Why TAP3R needs the fast state.</b> Where the gate rejects the slow pose, the slow state alone misplaces the camera and its geometry; TAP3R does not. Angles: rotation of the drawn camera from the true one. Both columns use the same point maps; only the poses differ. Over ScanNet++ at 60&nbsp;fps and 4,500 frames, rotational RPE falls from 2.246&deg; (slow state alone) to 0.658&deg; (TAP3R) at comparable ATE.</p>
+    <p class="caption"><b>Why TAP3R needs the fast state.</b> On ScanNet++ at 60&nbsp;fps over 4,500 frames, rotational relative pose error falls from 2.246&deg; for the slow state alone to 0.658&deg; for TAP3R at comparable ATE. Angles in the figure give the rotation error of each drawn camera.</p>
   </div>
 </section>
 
@@ -173,7 +173,7 @@
     <h2 class="title is-3 has-text-centered">Results</h2>
     <h3 class="title is-5">Error grows much more slowly with stream length</h3>
     <img class="figure-img no-border" src="./static/images/ate_vs_length.jpg?v=20261202b" alt="ATE and ARE against stream length">
-    <p class="caption">ATE and rotation error (ARE) vs. stream length: ScanNet++ at 60&nbsp;fps (a, b) and the 10 longest static TUM RGB-D sequences (c, d).</p>
+    <p class="caption">ATE and rotation error against stream length on ScanNet++ at 60&nbsp;fps in panels a and b and on the 10 longest static TUM RGB-D sequences in panels c and d.</p>
 
     <h3 class="title is-5" style="margin-top:2rem">Camera pose on four benchmarks</h3>
     <div class="table-wrap">
@@ -192,11 +192,11 @@
         </tbody>
       </table>
     </div>
-    <p class="caption has-text-centered">Underlined: best per column. Avg. is the geometric mean across datasets. All methods share the frozen CUT3R weights.</p>
+    <p class="caption has-text-centered">Underlined values are the best per column. Avg. is the geometric mean across datasets. All methods share the frozen CUT3R weights.</p>
 
     <h3 class="title is-5" style="margin-top:2rem">Reconstruction</h3>
     <img class="figure-img no-border" src="./static/images/recon_scannetpp.jpg" alt="reconstruction of two ScanNet++ streams">
-    <p class="caption"><b>Reconstruction of two ScanNet++ streams at 60&nbsp;fps.</b> Each method's own point maps, its predicted cameras, and the ground-truth camera path in light purple, seen from the same viewpoint and at the same scale within each row. Below each panel: translation error (ATE) and rotation error (ARE) of the predicted cameras.</p>
+    <p class="caption"><b>Reconstruction of two ScanNet++ streams at 60&nbsp;fps.</b> Each panel shows a method's own point maps, its predicted cameras and the ground-truth camera path in light purple. Panels in one row share the viewpoint and scale. The numbers below each panel give the ATE and ARE of the predicted cameras.</p>
   </div>
 </section>
 
@@ -206,7 +206,7 @@
     <h2 class="title is-3">Related work</h2>
     <div class="content">
       <ul>
-        <li><a href="https://cut3r.github.io/">CUT3R: Continuous 3D Perception Model with Persistent State</a> (the frozen backbone of TAP3R)</li>
+        <li><a href="https://cut3r.github.io/">CUT3R: Continuous 3D Perception Model with Persistent State</a>. TAP3R uses its frozen backbone.</li>
         <li><a href="https://rover-xingyu.github.io/TTT3R/">TTT3R: 3D Reconstruction as Test-Time Training</a></li>
         <li><a href="https://arxiv.org/abs/2603.18493">FILT3R: Latent State Adaptive Kalman Filter for Streaming 3D Reconstruction</a></li>
         <li><a href="https://arxiv.org/abs/2607.05356">ReCal3R: Reliability-Calibrated Learning Rates for Streaming 3D Reconstruction</a></li>
@@ -235,7 +235,7 @@
 
 <footer class="footer">
   <div class="container is-max-desktop has-text-centered">
-    <p>Page layout borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> (CC BY-SA 4.0) and <a href="https://rover-xingyu.github.io/TTT3R/">TTT3R</a>.</p>
+    <p>Page layout borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under CC BY-SA 4.0 and from <a href="https://rover-xingyu.github.io/TTT3R/">TTT3R</a>.</p>
   </div>
 </footer>
 
