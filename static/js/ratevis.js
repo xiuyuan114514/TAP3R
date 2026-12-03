@@ -7,15 +7,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height, M = {l: 112, r: 24, t: 24, b: 96};
-  const css = getComputedStyle(document.documentElement);
-  const C = {cut3r: css.getPropertyValue('--c-cut3r').trim(), ttt3r: css.getPropertyValue('--c-ttt3r').trim(),
-             tap3r: css.getPropertyValue('--c-tap3r').trim(), reject: css.getPropertyValue('--c-reject').trim()};
+  // method colours from the page's CSS variables, read at draw time with fixed fallbacks: Safari (iPad / iPhone) can run this before the
+  // stylesheet applies, and an empty strokeStyle silently keeps the previous colour (the grey grid), so the curves came out grey
+  const FALLBACK = {cut3r: '#7C8088', ttt3r: '#0072B2', tap3r: '#009E73', reject: '#E11E1E'};
+  const C = {};
+  const readColors = () => {
+    const css = getComputedStyle(document.documentElement);
+    for (const k in FALLBACK) C[k] = css.getPropertyValue('--c-' + k).trim() || FALLBACK[k];
+  };
+  readColors();
   const LO = Math.log10(0.005), HI = Math.log10(1.6);
   let D = null, base = null, video = null, closed = null;
   const x = t => M.l + t / Math.max(D.n - 1, 1) * (W - M.l - M.r);
   const y = r => M.t + (1 - (Math.log10(r) - LO) / (HI - LO)) * (H - M.t - M.b);
 
   const drawBase = () => {
+    readColors();
     base = document.createElement('canvas'); base.width = W; base.height = H; const g = base.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
     g.font = '22px "Noto Sans", sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
@@ -24,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       g.fillStyle = '#666'; g.fillText(v, M.l - 10, y(v));
     });
     g.textAlign = 'center'; g.textBaseline = 'top';
-    const step = D.n > 3000 ? 1000 : 500;
+    const step = D.n > 3000 ? 1000 : D.n > 1500 ? 500 : 200;
     for (let t = 0; t < D.n; t += step) { g.fillStyle = '#666'; g.fillText(t, x(t), H - M.b + 8); }
     g.fillStyle = '#333'; g.fillText('frame', (M.l + W - M.r) / 2, H - M.b + 36);
     g.save(); g.translate(26, (M.t + H - M.b) / 2); g.rotate(-Math.PI / 2); g.fillText('mean write rate', 0, 0); g.restore();
