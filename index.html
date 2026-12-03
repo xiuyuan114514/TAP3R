@@ -74,15 +74,16 @@
       <p>Recurrent models such as CUT3R keep a fixed-size memory and can run on arbitrarily long streams, but their reconstructions degrade as the stream grows. TAP3R keeps the backbone frozen and changes only how strongly each frame is written into memory. Pick a stream:</p>
     </div>
     <div class="scene-tabs" data-target="recon-video" data-src="./static/videos/recon_{scene}.mp4?v=20261201b">
-      <button class="scene-tab is-active" data-scene="scannetpp_09c1414f1b"><img src="./static/images/thumb_scannetpp_09c1414f1b.jpg" alt="living room"><span>Living room</span></button>
-      <button class="scene-tab" data-scene="scannetpp_286b55a2bf"><img src="./static/images/thumb_scannetpp_286b55a2bf.jpg" alt="two rooms"><span>Two rooms</span></button>
+      <button class="scene-tab is-active" data-scene="scannetpp_09c1414f1b" data-caption="09c1414f1b"><img src="./static/images/thumb_scannetpp_09c1414f1b.jpg" alt="living room"><span>Living room</span></button>
+      <button class="scene-tab" data-scene="scannetpp_286b55a2bf" data-caption="286b55a2bf"><img src="./static/images/thumb_scannetpp_286b55a2bf.jpg" alt="two rooms"><span>Two rooms</span></button>
     </div>
     <div class="media-block">
       <video id="recon-video" autoplay muted loop playsinline controls preload="auto">
         <source src="./static/videos/recon_scannetpp_09c1414f1b.mp4?v=20261201b" type="video/mp4">
       </video>
     </div>
-    <p class="caption">Held-out ScanNet++ streams, first 4,500 frames at 60&nbsp;fps, shown at 20&nbsp;s (one video frame every ~7.5 input frames). All panels share one viewpoint per stream: frame&nbsp;0 is processed identically by every method, so their reconstructions start in the same coordinate frame. Lines: each method's camera path; pyramid: its current camera.</p>
+    <p class="caption" data-for="09c1414f1b">ScanNet++ 09c1414f1b, first 4,500 frames.</p>
+    <p class="caption" data-for="286b55a2bf" style="display:none">ScanNet++ 286b55a2bf, first 4,500 frames.</p>
   </div>
 </section>
 
