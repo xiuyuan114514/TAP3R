@@ -105,15 +105,14 @@
       <tr>
         <td data-m="CUT3R" data-k="cut3r">$$S_t = \textcolor{#8a8f98}{\tilde S_t}$$</td>
         <td data-m="TTT3R" data-k="ttt3r">$$S_t = (1-\textcolor{#0072B2}{r_t})\odot S_{t-1} + \textcolor{#0072B2}{r_t} \odot \tilde S_t$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{k}_t = (1-\textcolor{#00805c}{r^{k}_t})\odot S^{k}_{t-1} + \textcolor{#00805c}{r^{k}_t} \odot \tilde S^{k}_t$$
-          $$k \in \{S, F\}$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{S}_t = (1-\textcolor{#00805c}{r^{S}_t})\, S^{S}_{t-1} + \textcolor{#00805c}{r^{S}_t}\, \tilde S^{S}_t$$
+          $$S^{F}_t = (1-\textcolor{#00805c}{r^{F}_t})\odot S^{F}_{t-1} + \textcolor{#00805c}{r^{F}_t} \odot \tilde S^{F}_t$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Write rate</td></tr>
       <tr>
         <td data-m="CUT3R" data-k="cut3r">$$r_t = \textcolor{#8a8f98}{1}$$</td>
         <td data-m="TTT3R" data-k="ttt3r">$$r_t = \textcolor{#0072B2}{\sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)}$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r^{S}_t = \textcolor{#00805c}{r_0 (1 + t/\tau)^{-\beta}}$$
-          $$r^{F}_{t,i} \propto \textcolor{#00805c}{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r^{S}_t = \textcolor{#00805c}{r_0 (1 + t/\tau)^{-\beta}}$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Camera pose</td></tr>
       <tr>
@@ -124,7 +123,7 @@
       </tbody>
     </table>
     </div>
-    <p class="params">$S$ / $F$: slow / fast state; $\operatorname{Dec}$: frozen CUT3R decoder; $\Delta T^{F}_t = (T^{F}_{t-1})^{-1} T^{F}_t$: fast-state motion. TAP3R points come from $S^{S}$, poses from the fusion. $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75$, floor $r_{\min} = 0.01$; $r^{F}$ scaled by $r_F = 0.3$ relative to the token mean and clipped to $[0.01, 0.95]$; $\alpha = 0.2$, correction skipped when the two rotations differ by more than $\theta_{\max} = 30^\circ$. Set once on ScanNet training scans for all datasets.</p>
+    <p class="params">$S$ / $F$: slow / fast state; $\operatorname{Dec}$: frozen CUT3R decoder; $\Delta T^{F}_t = (T^{F}_{t-1})^{-1} T^{F}_t$: fast-state motion. TAP3R points come from $S^{S}$, poses from the fusion. $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75$, floor $r_{\min} = 0.01$; fast rate per token $r^{F}_{t,i} = r_F\, e_{t,i} / \bar e_t$ with $e_{t,i} = \lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert$, $r_F = 0.3$, clipped to $[0.01, 0.95]$; $\alpha = 0.2$, correction skipped when the two rotations differ by more than $\theta_{\max} = 30^\circ$. Set once on ScanNet training scans for all datasets.</p>
   </div>
 </section>
 
