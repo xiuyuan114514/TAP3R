@@ -103,20 +103,21 @@
       <tbody>
       <tr class="rowlab"><td colspan="3">Memory update</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$S_t = \textcolor{#8a8f98}{\tilde S_t}$$</td>
+        <td data-m="CUT3R" data-k="cut3r">$$S_t = \tilde S_t$$</td>
         <td data-m="TTT3R" data-k="ttt3r">$$S_t = (1-\textcolor{#0072B2}{r_t})\odot S_{t-1} + \textcolor{#0072B2}{r_t} \odot \tilde S_t$$</td>
         <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{S}_t = (1-\textcolor{#00805c}{r^{S}_t})\, S^{S}_{t-1} + \textcolor{#00805c}{r^{S}_t}\, \tilde S^{S}_t$$
           $$S^{F}_t = (1-\textcolor{#00805c}{r^{F}_t})\odot S^{F}_{t-1} + \textcolor{#00805c}{r^{F}_t} \odot \tilde S^{F}_t$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Write rate</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$r_t = \textcolor{#8a8f98}{1}$$</td>
+        <td data-m="CUT3R" data-k="cut3r">$$r_t = 1$$</td>
         <td data-m="TTT3R" data-k="ttt3r">$$r_t = \textcolor{#0072B2}{\sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)}$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r^{S}_t = \textcolor{#00805c}{r_0 (1 + t/\tau)^{-\beta}}$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r^{S}_t = \textcolor{#00805c}{r_0 (1 + t/\tau)^{-\beta}}$$
+          $$r^{F}_{t,i} \propto \textcolor{#00805c}{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Camera pose</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$T_t = \textcolor{#8a8f98}{\operatorname{Dec}(S_{t-1}, I_t)}$$</td>
+        <td data-m="CUT3R" data-k="cut3r">$$T_t = \operatorname{Dec}(S_{t-1}, I_t)$$</td>
         <td data-m="TTT3R" data-k="ttt3r">$$T_t = \textcolor{#0072B2}{\operatorname{Dec}(S_{t-1}, I_t)}$$</td>
         <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$T_t = \big(T_{t-1}\,\textcolor{#00805c}{\Delta T^{F}_t}\big) \textcolor{#00805c}{\xrightarrow{\;\alpha\;} T^{S}_t}$$</td>
       </tr>
