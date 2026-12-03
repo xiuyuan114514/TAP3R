@@ -103,29 +103,29 @@
       <tbody>
       <tr class="rowlab"><td colspan="3">Memory update</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$S_t = \tilde S_t$$<p>Full overwrite.</p></td>
-        <td data-m="TTT3R" data-k="ttt3r">$$S_t = (1-r_t)\odot S_{t-1} + r_t \odot \tilde S_t$$<p>Per-token mix.</p></td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{S}_t = (1-r_t)\, S^{S}_{t-1} + r_t\, \tilde S^{S}_t$$<p>Slow state, one shared rate.</p></td>
+        <td data-m="CUT3R" data-k="cut3r">$$S_t = \tilde S_t$$</td>
+        <td data-m="TTT3R" data-k="ttt3r">$$S_t = (1-r_t)\odot S_{t-1} + r_t \odot \tilde S_t$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{S}_t = (1-r_t)\, S^{S}_{t-1} + r_t\, \tilde S^{S}_t$$
+          $$S^{F}_t = (1-r^{F}_t)\odot S^{F}_{t-1} + r^{F}_t \odot \tilde S^{F}_t$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Write rate</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$r_t = 1$$<p>All tokens, every frame.</p></td>
-        <td data-m="TTT3R" data-k="ttt3r">$$r_t = \sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)$$<p>From attention to the new frame.</p></td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r_t = \max\!\big\{ r_{\min},\, r_0 (1 + t/\tau)^{-\beta} \big\}$$<p>Decays with frame count: 0.17 &rarr; 0.01.</p></td>
+        <td data-m="CUT3R" data-k="cut3r">$$r_t = 1$$</td>
+        <td data-m="TTT3R" data-k="ttt3r">$$r_t = \sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r_t = \max\!\big\{ r_{\min},\, r_0 (1 + t/\tau)^{-\beta} \big\}$$
+          $$r^{F}_{t,i} = \operatorname{clip}\!\Big( r_F \frac{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}{\overline{e}_t},\, 0.01,\, 0.95 \Big)$$</td>
       </tr>
       <tr class="rowlab"><td colspan="3">Camera pose</td></tr>
       <tr>
-        <td data-m="CUT3R" data-k="cut3r"><p>From the same state.</p></td>
-        <td data-m="TTT3R" data-k="ttt3r"><p>From the same state.</p></td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours"><p>Fast state, writes where memory disagrees:</p>
-          $$r^{F}_{t,i} = \operatorname{clip}\!\Big( r_F \frac{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}{\overline{e}_t},\, 0.01,\, 0.95 \Big)$$
-          <p>Fast-state motion, pulled to the slow pose if rotations agree:</p>
+        <td data-m="CUT3R" data-k="cut3r">$$T_t = \operatorname{Dec}(S_{t-1}, I_t)$$</td>
+        <td data-m="TTT3R" data-k="ttt3r">$$T_t = \operatorname{Dec}(S_{t-1}, I_t)$$</td>
+        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$\widehat T_t = T_{t-1}\,(T^{F}_{t-1})^{-1}\, T^{F}_t$$
           $$T_t = \widehat T_t \xrightarrow{\;\alpha\;} T^{S}_t \ \text{ if } \angle\big(\widehat R_t^{\top} R^{S}_t\big) \le \theta_{\max}$$</td>
       </tr>
       </tbody>
     </table>
     </div>
-    <p class="params">TAP3R points come from the slow state, poses from the fusion. $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75,\ r_{\min} = 0.01$; $r_F = 0.3$; $\alpha = 0.2,\ \theta_{\max} = 30^\circ$, set once on ScanNet training scans for all datasets.</p>
+    <p class="params">$S$ / $F$: slow / fast state; $\operatorname{Dec}$: frozen CUT3R decoder; TAP3R points come from $S^{S}$, poses from the fusion. $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75,\ r_{\min} = 0.01$; $r_F = 0.3$; $\alpha = 0.2,\ \theta_{\max} = 30^\circ$, set once on ScanNet training scans for all datasets.</p>
   </div>
 </section>
 
