@@ -160,7 +160,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Why a fast state?</h2>
     <div class="content has-text-justified">
-      <p>Writing less turns the slow state into a stable geometric memory, but a memory that changes slowly also reacts slowly: on rare frames its pose readout jumps by tens of degrees. TAP3R therefore runs a second, fast state on the same encoding and fuses the two trajectories. When the slow pose disagrees with the fast motion by more than 30&deg;, the fusion gate ignores it, and the frame is placed by the fast state's relative motion instead.</p>
+      <p>Writing less makes the slow state a stable geometric memory. It also makes the slow state react slowly, so on rare frames its pose readout jumps by tens of degrees. TAP3R therefore runs a second, fast state on the same encoding and fuses the two trajectories. If the slow pose and the fast motion differ by more than 30&deg;, the fusion gate ignores the slow pose and places the frame with the fast state's relative motion.</p>
     </div>
     <video autoplay muted loop playsinline controls preload="auto" style="width:100%;border-radius:6px">
       <source src="./static/videos/slow_vs_tap3r_scannetpp_286b55a2bf.mp4?v=20261201b" type="video/mp4">
