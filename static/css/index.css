@@ -177,3 +177,12 @@ details.numbers th, details.numbers td { border-bottom: 1px solid #eee; padding:
 details.numbers th:first-child, details.numbers td:first-child { text-align: left; }
 details.numbers td.ours { font-weight: 700; color: #E0457B; }
 @media (max-width: 700px) { .lchart .ctl-row { align-items: flex-start; } }
+/* stream-length chart: readout row above the chart, cursor dots, sideways drag on touch screens */
+.lchart .lc-read { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; min-height: 2.2em; font-size: 0.86rem; font-variant-numeric: tabular-nums; padding: 6px 10px; background: #fafafa; border: 1px solid #eee; border-radius: 8px; margin-bottom: 6px; }
+.lchart .lc-read b { margin-right: 4px; }
+.lchart .lc-read span.ours { font-weight: 700; color: #E0457B; }
+.lchart .lc-read i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+.lchart .lines svg .hit { touch-action: pan-y; cursor: ew-resize; }
+.lchart .lines svg { touch-action: pan-y; }
+.lchart .cdot { pointer-events: none; }
+.lchart .cross { pointer-events: none; }
