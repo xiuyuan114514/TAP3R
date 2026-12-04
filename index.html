@@ -100,9 +100,9 @@
     <p class="mhint">Hover or tap a number or a card to light up the matching part of the figure.</p>
     <figure class="mfig" id="mfig"><img src="./static/images/method_overview.jpg" alt="TAP3R method overview: a frozen CUT3R encoder and decoder update a slow state with a temporal annealing schedule and a fast state with a discrepancy-based write rate; a rotation gate fuses the two poses"></figure>
     <div class="novel">
-      <div class="nv"><h4><span class="ne" aria-hidden="true">&#10052;&#65039;</span>Training-free on frozen CUT3R</h4><p>Each frame is encoded once. Each of the two states then takes one decoder pass.</p></div>
-      <div class="nv"><h4><span class="ne" aria-hidden="true">&#128201;</span>Write less as memory grows</h4><p>The slow state's write rate falls from 0.17 to 0.01 as frames accumulate. CUT3R always writes 1 and TTT3R about 0.3.</p></div>
-      <div class="nv"><h4><span class="ne" aria-hidden="true">&#127939;</span>A fast state for motion</h4><p>The fast state writes more to tokens with a large change against its memory. This keeps it in step with the camera.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#10052;&#65039;</span>Training-free on frozen CUT3R</h4><p>Each frame is encoded once.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#128201;</span>Write less as memory grows</h4><p>The slow state's write rate falls from 0.17 to 0.01 as frames accumulate.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#127939;</span>A fast state for motion</h4><p>The fast state writes more to changed tokens. This keeps it in step with the camera.</p></div>
       <div class="nv"><h4><span class="ne" aria-hidden="true">&#128274;</span>Gated pose fusion</h4><p>If the two rotations differ by less than 30&deg;, TAP3R pulls the fast pose toward the slow pose. Otherwise it keeps the fast pose.</p></div>
     </div>
   </div>
