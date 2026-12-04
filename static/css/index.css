@@ -186,3 +186,11 @@ details.numbers td.ours { font-weight: 700; color: #E0457B; }
 .lchart .lines svg { touch-action: pan-y; }
 .lchart .cdot { pointer-events: none; }
 .lchart .cross { pointer-events: none; }
+/* two panels side by side: ATE and rotation error of the chosen dataset; stacked on narrow screens */
+.lchart .lc-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.lchart .lc-panel { min-width: 0; }
+.lchart .lc-ptitle { font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
+.lchart .lc-panel .lc-read { font-size: 0.78rem; gap: 2px 10px; min-height: 3.6em; align-content: flex-start; }
+.lchart .lines svg .ax { font-size: 11px; }
+@media (max-width: 860px) { .lchart .lc-panels { grid-template-columns: 1fr; } .lchart .lc-panel .lc-read { min-height: 0; } }
+details.numbers .tbl { overflow-x: auto; }

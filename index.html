@@ -10,13 +10,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261203e">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261203f">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script defer src="./static/js/main.js"></script>
   <script defer src="./static/js/ratevis.js?v=20261203a"></script>
   <script defer src="./static/js/method.js?v=20261203c"></script>
-  <script defer src="./static/js/lengthchart.js?v=20261203c"></script>
+  <script defer src="./static/js/lengthchart.js?v=20261203d"></script>
 </head>
 <body>
 
@@ -158,15 +158,14 @@
     <div class="lchart" id="lchart">
       <div class="chart-head">
         <div><h3 class="title is-5">Error grows much more slowly with stream length</h3><p class="lc-take"></p></div>
-        <div class="ctl-row">
-          <div class="seg2" data-g="set" role="group" aria-label="Dataset"><button type="button" class="on" data-v="spp">ScanNet++ 60 fps</button><button type="button" data-v="tum">TUM RGB-D</button></div>
-          <div class="seg2" data-g="metric" role="group" aria-label="Metric"><button type="button" class="on" data-v="ate">ATE</button><button type="button" data-v="are">Rotation error</button></div>
-        </div>
+        <div class="seg2" data-g="set" role="group" aria-label="Dataset"><button type="button" class="on" data-v="spp">ScanNet++ 60 fps</button><button type="button" data-v="tum">TUM RGB-D</button></div>
       </div>
       <div class="legend"></div>
-      <div class="lc-read" aria-live="polite"></div>
-      <div class="lines"><noscript><img class="figure-img no-border" src="./static/images/ate_vs_length.jpg?v=20261202b" alt="ATE and rotation error against stream length"></noscript></div>
-      <p class="caption">Hover or drag across the chart to read every method at one length. ScanNet++ uses the held-out streams at 60&nbsp;fps. TUM RGB-D uses its 10 longest static sequences.</p>
+      <div class="lc-panels">
+        <div class="lc-panel" data-m="ate"><div class="lc-ptitle">ATE (m), log scale</div><div class="lc-read" aria-live="polite"></div><div class="lines"><noscript><img class="figure-img no-border" src="./static/images/ate_vs_length.jpg?v=20261202b" alt="ATE and rotation error against stream length"></noscript></div></div>
+        <div class="lc-panel" data-m="are"><div class="lc-ptitle">Rotation error (&deg;), log scale</div><div class="lc-read" aria-live="polite"></div><div class="lines"></div></div>
+      </div>
+      <p class="caption">Hover or drag across either chart to read every method at one length. ScanNet++ uses the held-out streams at 60&nbsp;fps. TUM RGB-D uses its 10 longest static sequences.</p>
       <details class="numbers"><summary>Numbers</summary><div class="tbl"></div></details>
     </div>
 
