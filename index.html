@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261202q">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261203c">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script defer src="./static/js/main.js"></script>
   <script defer src="./static/js/ratevis.js?v=20261203a"></script>
+  <script defer src="./static/js/method.js?v=20261203c"></script>
 </head>
 <body>
 
@@ -96,41 +97,14 @@
 <section class="section has-background-light">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">How TAP3R works</h2>
-    <img class="figure-img" src="./static/images/method_overview.jpg" alt="TAP3R method overview">
-    <p class="caption"><b>Method overview.</b> TAP3R encodes each incoming frame once and updates slow and fast memories through a shared frozen decoder. If the fast and slow pose predictions agree within a threshold, they are merged; otherwise the fast-state pose is kept.</p>
-    <div class="cmp3-wrap">
-    <table class="cmp3">
-      <colgroup><col class="m-cut3r"><col class="m-ttt3r"><col class="ours"></colgroup>
-      <thead><tr>
-        <th><span class="rule-head" data-k="cut3r">CUT3R</span></th>
-        <th><span class="rule-head" data-k="ttt3r">TTT3R</span></th>
-        <th class="ours"><span class="rule-head" data-k="tap3r">TAP3R (ours)</span></th>
-      </tr></thead>
-      <tbody>
-      <tr class="rowlab"><td colspan="3">Memory update</td></tr>
-      <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$S_t = \tilde S_t$$</td>
-        <td data-m="TTT3R" data-k="ttt3r">$$S_t = (1-\textcolor{#0072B2}{r_t})\odot S_{t-1} + \textcolor{#0072B2}{r_t} \odot \tilde S_t$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$S^{S}_t = (1-\textcolor{#00805c}{r^{S}_t})\, S^{S}_{t-1} + \textcolor{#00805c}{r^{S}_t}\, \tilde S^{S}_t$$
-          $$S^{F}_t = (1-\textcolor{#00805c}{r^{F}_t})\odot S^{F}_{t-1} + \textcolor{#00805c}{r^{F}_t} \odot \tilde S^{F}_t$$</td>
-      </tr>
-      <tr class="rowlab"><td colspan="3">Write rate</td></tr>
-      <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$r_t = 1$$</td>
-        <td data-m="TTT3R" data-k="ttt3r">$$r_t = \textcolor{#0072B2}{\sigma\!\big(\operatorname{mean}\, Q_{S_{t-1}} K_{X_t}^{\top}\big)}$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$r^{S}_t = \textcolor{#00805c}{r_0 (1 + t/\tau)^{-\beta}}$$
-          $$r^{F}_{t,i} \propto \textcolor{#00805c}{\lVert \tilde S^{F}_{t,i} - S^{F}_{t-1,i} \rVert}$$</td>
-      </tr>
-      <tr class="rowlab"><td colspan="3">Camera pose</td></tr>
-      <tr>
-        <td data-m="CUT3R" data-k="cut3r">$$T_t = \operatorname{Dec}(S_{t-1}, I_t)$$</td>
-        <td data-m="TTT3R" data-k="ttt3r">$$T_t = \textcolor{#0072B2}{\operatorname{Dec}(S_{t-1}, I_t)}$$</td>
-        <td data-m="TAP3R (ours)" data-k="tap3r" class="ours">$$T_t = \big(T_{t-1}\,\textcolor{#00805c}{\Delta T^{F}_t}\big) \textcolor{#00805c}{\xrightarrow{\;\alpha\;} T^{S}_t}$$</td>
-      </tr>
-      </tbody>
-    </table>
+    <p class="mhint">Hover or tap a number or a card to light up the matching part of the figure.</p>
+    <figure class="mfig" id="mfig"><img src="./static/images/method_overview.jpg" alt="TAP3R method overview: a frozen CUT3R encoder and decoder update a slow state with a temporal annealing schedule and a fast state with a discrepancy-based write rate; a rotation gate fuses the two poses"></figure>
+    <div class="novel">
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#10052;&#65039;</span>Frozen CUT3R, no training</h4><p>Each frame is encoded once and decoded twice, once for each state.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#128201;</span>Write less as memory grows</h4><p>The slow state's write rate falls with the frame count, from 0.17 to 0.01. CUT3R always writes 1 and TTT3R about 0.3.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#127939;</span>A fast state for motion</h4><p>The fast state writes more where a token differs from its memory, so it keeps up with the camera.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#128274;</span>Gated pose fusion</h4><p>The fast pose is pulled toward the slow pose when their rotations agree within 30&deg;. Otherwise TAP3R keeps the fast pose.</p></div>
     </div>
-    <p class="params">We set $r_0 = 0.17,\ \tau = 100,\ \beta = 0.75,\ r_{\min} = 0.01$, $r_F = 0.3$, $r^{F} \in [0.01, 0.95]$, $\alpha = 0.2$ and $\theta_{\max} = 30^\circ$ once on ScanNet training scans and use them for all datasets.</p>
   </div>
 </section>
 
