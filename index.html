@@ -10,13 +10,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261203f">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261206a">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script defer src="./static/js/main.js"></script>
   <script defer src="./static/js/ratevis.js?v=20261203a"></script>
   <script defer src="./static/js/method.js?v=20261203c"></script>
   <script defer src="./static/js/lengthchart.js?v=20261203d"></script>
+  <script defer src="./static/js/posetable.js?v=20261206a"></script>
 </head>
 <body>
 
@@ -171,8 +172,13 @@
       <details class="numbers"><summary>Numbers</summary><div class="tbl"></div></details>
     </div>
 
-    <h3 class="title is-5" style="margin-top:2rem">Camera pose on four benchmarks</h3>
-    <div class="table-wrap">
+    <div class="ptable" id="ptable">
+      <div class="chart-head">
+        <h3 class="title is-5">Camera pose on four benchmarks</h3>
+        <div class="seg2" role="group" aria-label="Metric"><button type="button" class="on" data-v="ATE">ATE</button><button type="button" data-v="ARE">ARE</button></div>
+      </div>
+      <div class="pt-tiles"></div>
+      <div class="pt-tbl table-wrap"><noscript>
       <table class="table is-narrow is-hoverable is-fullwidth results-table">
         <thead>
           <tr><th rowspan="2" class="method">Method</th><th colspan="5" class="grp">ATE (m) &darr;</th><th colspan="5" class="grp g2">ARE (&deg;) &darr;</th></tr>
@@ -187,8 +193,9 @@
           <tr class="sep ours"><td>TAP3R</td><td class="best">0.167</td><td class="best">0.0514</td><td class="best">0.0985</td><td class="best">0.0982</td><td class="best">0.0955</td><td class="best g2">5.42</td><td class="best">1.77</td><td class="best">3.04</td><td class="best">4.47</td><td class="best">3.38</td></tr>
         </tbody>
       </table>
+      </noscript></div>
+      <p class="caption"><span class="pt-unit">ATE (m), lower is better</span>. Underlined values are the best per column. Each bar is scaled to the worst method in its column; hover a value to compare it with TAP3R. Avg. is the geometric mean across datasets. All methods share the frozen CUT3R weights.</p>
     </div>
-    <p class="caption has-text-centered">Underlined values are the best per column. Avg. is the geometric mean across datasets. All methods share the frozen CUT3R weights.</p>
 
     <h3 class="title is-5" style="margin-top:2rem">Reconstruction</h3>
     <img class="figure-img no-border" src="./static/images/recon_scannetpp.jpg" alt="reconstruction of two ScanNet++ streams">
