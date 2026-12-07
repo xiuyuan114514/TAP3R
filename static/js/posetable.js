@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let m = 'ATE', shown = false;
 
   // tiles: average over the four sets, TAP3R against the best prior method and against CUT3R
-  tilesBox.innerHTML = ['ATE', 'ARE'].map(mm => { const b = bestPrior(mm, 4), t = V[mm].d.tap3r[4];
+  if (tilesBox) tilesBox.innerHTML = ['ATE', 'ARE'].map(mm => { const b = bestPrior(mm, 4), t = V[mm].d.tap3r[4];
     return `<div class="pt-tile"><div class="k">${V[mm].long}, average of 4 sets</div><div class="big" data-to="${pct(t, b.v)}">${minus(pct(t, b.v))}%</div>` +
       `<div class="s">vs the best prior method (${b.x.n})<br>${minus(pct(t, V[mm].d.cut3r[4]))}% vs CUT3R · TAP3R ${V[mm].t.tap3r[4]}${V[mm].unit}</div></div>`; }).join('');
 
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const enter = () => {
     if (shown) return; shown = true;
     const bars = cells.map(td => [td.querySelector('.cb span'), +td.dataset.w, M.findIndex(x => x.k === td.dataset.k)]);
-    const nums = Array.from(tilesBox.querySelectorAll('.big'));
+    const nums = tilesBox ? Array.from(tilesBox.querySelectorAll('.big')) : [];
     if (reduce) { bars.forEach(([b, w]) => { b.style.width = w + '%'; }); root.classList.add('pt-live'); return; }
     const t0 = performance.now(), dur = 1300, lag = 90;
     const f = t => {
