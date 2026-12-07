@@ -44,14 +44,26 @@
 <section class="hero teaser">
   <div class="container teaser-wide">
     <div class="hero-body">
-      <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_row_iphone_IMG_3058.jpg">
-        <source src="./static/videos/recon_row_iphone_IMG_3058.mp4?v=20261206" type="video/mp4">
-      </video>
-      <p class="caption">Online reconstruction of a casual iPhone video looping through a building lobby. The video has 3,524 frames at 60&nbsp;fps and plays at about 2&times; speed.</p>
-      <video class="teaser-second" autoplay muted loop playsinline preload="auto" poster="./static/images/poster_row_iphone_IMG_3082.jpg">
-        <source src="./static/videos/recon_row_iphone_IMG_3082.mp4?v=20261206" type="video/mp4">
-      </video>
-      <p class="caption">Hand-held iPhone video of a long hall, all 2,366 frames (39&nbsp;s, 60&nbsp;fps), at about 2&times; speed; no ground truth. Points above the camera height are cut away so the floor is visible.</p>
+      <p class="swipe-hint">Swipe sideways to see all four columns &rarr;</p>
+      <figure class="strip">
+        <div class="strip-scroll"><div class="strip-inner">
+          <div class="strip-head" aria-hidden="true"><span class="sh-input">Input video</span><span class="sh-cut3r">CUT3R</span><span class="sh-ttt3r">TTT3R</span><span class="sh-tap3r">TAP3R (ours)</span></div>
+          <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_row_iphone_IMG_3058.jpg">
+            <source src="./static/videos/recon_row_iphone_IMG_3058.mp4?v=20261206b" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption><b>Lobby loop</b><span class="sep">&middot;</span>3,524 frames, 59&nbsp;s at 60&nbsp;fps<span class="sep">&middot;</span>played at about 2&times;</figcaption>
+      </figure>
+      <figure class="strip">
+        <div class="strip-scroll"><div class="strip-inner">
+          <div class="strip-head" aria-hidden="true"><span class="sh-input">Input video</span><span class="sh-cut3r">CUT3R</span><span class="sh-ttt3r">TTT3R</span><span class="sh-tap3r">TAP3R (ours)</span></div>
+          <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_row_iphone_IMG_3082.jpg">
+            <source src="./static/videos/recon_row_iphone_IMG_3082.mp4?v=20261206b" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption><b>Long hall</b><span class="sep">&middot;</span>2,366 frames, 39&nbsp;s at 60&nbsp;fps<span class="sep">&middot;</span>played at about 2&times;<span class="sep">&middot;</span>points above the camera height cut away to show the floor</figcaption>
+      </figure>
+      <p class="strip-note">Casual hand-held iPhone videos with no ground truth, reconstructed online frame by frame. In each video, the three reconstructions are drawn from the same fixed viewpoint.</p>
     </div>
   </div>
 </section>
